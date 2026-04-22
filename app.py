@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 
 #アプリ作成
 app = Flask(__name__)
@@ -8,10 +8,20 @@ app = Flask(__name__)
 def hello():
     return "Hello World"
 
-
-@app.route("/post")
+#投稿画面
+@app.route("/post", methods=["GET"])
 def post_view():
-    return "投稿画面"
+    return '''<form method="POST" action="/post">
+    <textarea name="content"></textarea>
+    <button type="submit">投稿</button>
+    </form>'''
+
+#投稿処理
+@app.route("/post", methods = ["POST"])
+def post_process():
+    content = request.form.get("content")
+    print(f"投稿内容: {content}")
+    return "投稿完了!"
 
 @app.route("/posts")
 def posts_view():
